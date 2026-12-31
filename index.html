@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07131e">
+  <title>循环水泵房 · Go2 设备智能巡检</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230b2233'/%3E%3Ccircle cx='32' cy='33' r='17' fill='none' stroke='%2358e6ff' stroke-width='4'/%3E%3Cpath d='M32 16v17l12 7' fill='none' stroke='%2359efb8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./app.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head>
+<body>
+  <canvas id="scene-canvas" aria-label="独立自建循环水泵房三维场景"></canvas>
+  <div id="scene-grade" aria-hidden="true"></div>
+
+  <div id="boot" role="status" aria-live="polite">
+    <div class="boot-grid" aria-hidden="true"></div>
+    <div class="boot-card">
+      <div class="boot-orbit"><div class="boot-core">GO2</div></div>
+      <div class="boot-kicker">MINI PUMP ROOM · SELF-BUILT DIGITAL TWIN</div>
+      <h1>正在装配小型循环水泵房</h1>
+      <p id="boot-msg">创建独立三维场景 · 装载 6 台设备 · 连接 Go2 数字孪生</p>
+      <div class="boot-track"><div id="boot-fill"></div></div>
+      <div class="boot-foot"><span id="boot-pct">0%</span><span>独立场景 · 不读取汽机房数据</span></div>
+    </div>
+  </div>
+
+  <div id="fallback" hidden>
+    <div class="fallback-card">
+      <div class="fallback-kicker">RENDER RECOVERY</div>
+      <h3>小型泵房画面暂时不可用</h3>
+      <p id="fallback-detail">请确认浏览器支持 WebGL2 与硬件加速。巡检任务与报告不受影响。</p>
+      <div class="fallback-actions"><button id="btn-reload" class="btn-primary small" type="button">重新加载</button></div>
+    </div>
+  </div>
+
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="4" y="4" width="40" height="40" rx="11" stroke="currentColor" stroke-width="1.7" opacity=".65"/>
+            <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="24" cy="24" r="3" fill="currentColor"/>
+            <path d="M24 14V8m0 32v-6M14 24H8m32 0h-6M17 17l-4-4m22 22-4-4m0-14 4-4M17 31l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">循环水泵房 · Go2 设备巡检</div>
+          <div class="brand-sub">MINI PUMP ROOM <i></i> SELF-BUILT INSPECTION TWIN</div>
+        </div>
+      </div>
+      <div class="top-meta">
+        <div class="meta-chip"><span class="meta-label">任务</span><strong id="meta-task">PM-20261230-MINI06</strong></div>
+        <div class="meta-chip hide-md"><span class="meta-label">场景</span><strong>12 × 8 m 自建泵房</strong></div>
+        <div class="meta-chip hide-md"><span class="meta-label">设备</span><strong>6 台 · 非汽机房</strong></div>
+      </div>
+      <div class="top-actions">
+        <div class="connection-chip"><span class="signal-dot"></span><span>独立场景在线</span></div>
+        <div class="twin-chip"><span>GO2 EDU</span><i>SIM TWIN</i></div>
+      </div>
+    </header>
+
+    <main class="hud-layout">
+      <aside class="panel work-panel" aria-label="设备巡检清单">
+        <div class="panel-heading work-heading">
+          <div><div class="eyebrow">DEVICE WORK ORDERS</div><h2>设备巡检清单</h2></div>
+          <div class="count-badge"><strong id="done-count">0</strong><span>/ <b id="total-count">6</b> 台</span></div>
+        </div>
+        <div class="mission-brief"><span class="brief-tag">循环水泵</span><span class="brief-tag">稳压 / 过滤</span><span class="brief-tag">换热 / 电控</span></div>
+        <div class="overall-track"><div id="overall-fill"></div></div>
+        <div id="stop-list" class="stop-list"></div>
+        <div class="work-summary">
+          <div class="summary-cell ok"><i></i><div><strong id="ok-count">0</strong><span>可见外观正常</span></div></div>
+          <div class="summary-cell warn"><i></i><div><strong id="verify-count">0</strong><span>需人工复核</span></div></div>
+          <div class="summary-cell alert"><i></i><div><strong id="alert-count">0</strong><span>发现异常</span></div></div>
+        </div>
+      </aside>
+
+      <section class="center-hud" aria-live="polite">
+        <div class="scan-frame" aria-hidden="true"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="scan-beam"></div></div>
+        <div id="scan-hud" class="scan-hud">
+          <div class="scan-topline"><span class="scan-kicker"><i></i> SYNTHETIC SCENE · VISUAL SCAN</span><span id="scan-pct">0%</span></div>
+          <div class="scan-title"><span id="scan-code">P01</span><strong id="scan-name">1号循环水泵</strong><em>设备取证中</em></div>
+          <div id="scan-check" class="scan-detail">正在检查：泵壳、电机与联轴器护罩</div>
+          <div class="scan-track"><div id="scan-fill"></div></div>
+        </div>
+        <div id="target-tag" class="target-tag"><span class="target-pulse"></span><span id="target-tag-text">P01 · 1号循环水泵</span></div>
+        <div class="completion-card">
+          <div class="complete-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"/><path d="m14.5 24.3 6.3 6.2 12.8-13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="complete-copy"><div class="eyebrow">MISSION COMPLETE</div><h3 id="complete-title">6 台设备巡检完成，Go2 已返航</h3><p id="complete-summary">等待执行</p></div>
+          <div class="complete-actions"><button id="btn-open-report" class="btn-soft" type="button">查看报告</button><button id="btn-again" class="btn-ghost" type="button">重新巡检</button></div>
+        </div>
+      </section>
+
+      <aside class="right-column" aria-label="遥测、地图与事件">
+        <section class="panel telemetry-panel">
+          <div class="panel-heading compact"><div><div class="eyebrow">LIVE TELEMETRY</div><h2>任务实时态势</h2></div><div id="phase-badge" class="phase-badge idle">待命</div></div>
+          <div class="telemetry-hero">
+            <div id="progress-ring" class="progress-ring"><div class="ring-inner"><strong id="progress-pct">0</strong><span>%</span></div></div>
+            <div class="hero-copy"><div class="hero-label">当前动作</div><div id="hero-action" class="hero-action">等待启动</div><div id="hero-sub" class="hero-sub">小型泵房数字孪生已就绪</div></div>
+          </div>
+          <div class="metric-grid">
+            <div class="metric"><span>已行驶里程</span><div><strong id="dist-value">0.0</strong><small>m</small></div></div>
+            <div class="metric"><span>当前速度</span><div><strong id="speed-value">0.00</strong><small>m/s</small></div></div>
+            <div class="metric"><span>任务计时</span><div><strong id="time-value">00:00</strong><small>mm:ss</small></div></div>
+            <div class="metric"><span>估算电量</span><div><strong id="battery-value">96</strong><small>%</small></div></div>
+          </div>
+        </section>
+
+        <section class="panel map-panel">
+          <div class="panel-heading compact">
+            <div><div class="eyebrow">SELF-BUILT FLOORPLAN</div><h2>小型泵房巡检地图</h2></div>
+            <span class="map-scale">12 × 8 m</span>
+          </div>
+          <div class="minimap">
+            <img src="./assets/pump_room_map.png" alt="自建的 12×8 米循环水泵房平面图">
+            <svg id="minimap-svg" viewBox="0 0 1180 812" preserveAspectRatio="none" role="img" aria-label="独立泵房巡检路线与机器人位置">
+              <defs>
+                <filter id="f-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path id="route-planned" fill="none" stroke="#71ddf5" stroke-opacity=".68" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 14"/>
+              <path id="route-progress" fill="none" stroke="#61f4ce" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="0 100.2" filter="url(#f-glow)"/>
+              <g id="map-stops"></g>
+              <g id="robot-marker"><circle r="30" fill="none" stroke="#5fe8ff" stroke-width="3" opacity=".7"/><circle r="17" fill="#071726" stroke="#59e9ff" stroke-width="3"/><path d="M14 0 -8 -8 -4 0 -8 8Z" fill="#d9fbff" stroke="#2bd9ff" stroke-width="1.5" stroke-linejoin="round"/></g>
+            </svg>
+            <div class="map-legend"><span><i class="dot ok"></i>已检正常</span><span><i class="dot pending"></i>待检</span><span><i class="dot alert"></i>异常</span><span><i class="dot go"></i>Go2</span></div>
+          </div>
+          <div class="map-footer"><span id="pose-readout">X −4.85 &nbsp; Y 3.00</span><span>全程 <strong id="map-total">25.2 m</strong></span><span>净距 <strong><span id="map-clearance">1.00</span> m</strong></span></div>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="panel-heading compact"><div><div class="eyebrow">MISSION TIMELINE</div><h2>任务事件</h2></div><span id="log-count" class="log-count">0 条</span></div>
+          <div id="log-list" class="log-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="control-dock" aria-label="巡检控制">
+      <button id="btn-primary" class="btn-primary" type="button"><span id="primary-icon" class="btn-icon">▶</span><span id="primary-label">开始巡检</span></button>
+      <button id="btn-reset" class="icon-button" title="重置任务" aria-label="重置任务" disabled>↺</button>
+      <div class="dock-divider"></div>
+      <span class="dock-label">演示倍速</span>
+      <div class="speed-group" role="group" aria-label="演示倍速"><button type="button" data-speed="1" class="active">1×</button><button type="button" data-speed="2">2×</button><button type="button" data-speed="4">4×</button></div>
+      <div class="dock-divider"></div>
+      <button id="btn-camera" class="camera-button" type="button"><span id="camera-label">自动镜头</span></button>
+      <div class="dock-hint"><kbd>Space</kbd><span>暂停 / 继续</span></div>
+    </footer>
+
+    <div id="modal" class="modal" hidden>
+      <div class="modal-backdrop" data-close="1"></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="report-title">
+        <div class="modal-head"><div><div class="eyebrow">INDEPENDENT MINI PUMP ROOM · REPORT</div><h2 id="report-title">循环水泵房设备巡检报告</h2></div><button id="btn-close-modal" class="modal-close" type="button" aria-label="关闭报告">×</button></div>
+        <div id="report-body" class="report-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

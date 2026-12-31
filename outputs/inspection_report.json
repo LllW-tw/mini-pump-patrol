@@ -1,0 +1,474 @@
+{
+  "schema": "pump-room-report/v1",
+  "status": "completed",
+  "generatedAt": "2026-12-30T12:03:38.860Z",
+  "generatedAtLocal": "2026/12/30 20:03:38",
+  "missionId": "PM-20261230-MINI06",
+  "edition": "Mini Pump Room · 6 Devices",
+  "title": "循环水泵房设备巡检",
+  "subtitle": "自建紧凑三维机房 · Go2 设备外观巡检",
+  "scene": {
+    "kind": "self-contained-procedural-threejs",
+    "title": "新建循环水泵房（非3DGS，非汽机房）",
+    "room": {
+      "width": 12,
+      "depth": 8,
+      "height": 4.2,
+      "areaM2": 96
+    },
+    "note": "全部几何、材质、地图、路线与设备记录均为本项目独立生成；不读取或复用任何汽机房场景、点云或地图。"
+  },
+  "robot": {
+    "model": "Unitree Go2 EDU",
+    "mode": "digital-twin",
+    "gait": "对角小跑 Trot",
+    "nominalSpeed": 0.72,
+    "note": "自建小型泵房中的官方 Go2 网格数字孪生体；未连接实体机器人。"
+  },
+  "runtime": {
+    "missionClockSec": 62.88,
+    "missionClock": "01:02",
+    "wallClockSec": 62.91,
+    "demoTimeMultiplier": 1,
+    "distanceM": 25.23,
+    "batteryStartPct": 96,
+    "batteryEndPct": 92.6,
+    "completedStops": 6,
+    "totalStops": 6,
+    "okCount": 3,
+    "verifyCount": 0,
+    "alerts": 3,
+    "minPlannedClearanceM": 1,
+    "physicalStops": 6,
+    "resultLine": "3 台设备可见外观正常，发现 3 台异常设备，0 台需人工复核。",
+    "mobilityScope": "在自建小型泵房地面通道内巡检 6 台设备；仅作外观演示，不连接实体机器人。"
+  },
+  "route": {
+    "plannedLengthM": 25.23,
+    "traveledLengthM": 25.23,
+    "requiredClearanceM": 0.32,
+    "bodyRadiusM": 0.22,
+    "clearancesMentionedAre": "合成场景中按设备外廓、墙体内缘与巡检中心线逐点计算，仅用于演示，不是现场安全验收距离。",
+    "legs": [
+      {
+        "sequence": 1,
+        "from": "start",
+        "to": "S1",
+        "stopId": "P01",
+        "stopIds": [
+          "P01"
+        ],
+        "lengthM": 6.781,
+        "minClearanceM": 1
+      },
+      {
+        "sequence": 2,
+        "from": "S1",
+        "to": "S2",
+        "stopId": "P02",
+        "stopIds": [
+          "P02"
+        ],
+        "lengthM": 1.7,
+        "minClearanceM": 1.145
+      },
+      {
+        "sequence": 3,
+        "from": "S2",
+        "to": "S3",
+        "stopId": "P03",
+        "stopIds": [
+          "P03"
+        ],
+        "lengthM": 1.134,
+        "minClearanceM": 1.145
+      },
+      {
+        "sequence": 4,
+        "from": "S3",
+        "to": "S4",
+        "stopId": "P04",
+        "stopIds": [
+          "P04"
+        ],
+        "lengthM": 2.724,
+        "minClearanceM": 1.042
+      },
+      {
+        "sequence": 5,
+        "from": "S4",
+        "to": "S5",
+        "stopId": "P05",
+        "stopIds": [
+          "P05"
+        ],
+        "lengthM": 1.437,
+        "minClearanceM": 1.042
+      },
+      {
+        "sequence": 6,
+        "from": "S5",
+        "to": "S6",
+        "stopId": "P06",
+        "stopIds": [
+          "P06"
+        ],
+        "lengthM": 2.733,
+        "minClearanceM": 1.278
+      },
+      {
+        "sequence": 7,
+        "from": "S6",
+        "to": "start",
+        "stopId": null,
+        "stopIds": [],
+        "lengthM": 8.725,
+        "minClearanceM": 1
+      }
+    ],
+    "stopOrder": [
+      {
+        "id": "P01",
+        "code": "P-101A",
+        "routeStop": "S1",
+        "name": "1号循环水泵",
+        "x": -1.38,
+        "y": -1.15
+      },
+      {
+        "id": "P02",
+        "code": "P-101B",
+        "routeStop": "S2",
+        "name": "2号循环水泵",
+        "x": -1.38,
+        "y": 0.55
+      },
+      {
+        "id": "P03",
+        "code": "V-301",
+        "routeStop": "S3",
+        "name": "立式稳压罐",
+        "x": -0.25,
+        "y": 0.65
+      },
+      {
+        "id": "P04",
+        "code": "F-201",
+        "routeStop": "S4",
+        "name": "双联滤水器",
+        "x": 1.6,
+        "y": -1.35
+      },
+      {
+        "id": "P05",
+        "code": "E-401",
+        "routeStop": "S5",
+        "name": "板式换热器",
+        "x": 2.72,
+        "y": -0.45
+      },
+      {
+        "id": "P06",
+        "code": "VFD-01/02",
+        "routeStop": "S6",
+        "name": "变频控制柜组",
+        "x": 3.65,
+        "y": 2.12
+      }
+    ]
+  },
+  "summary": "完成自建小型循环水泵房 6 项设备外观巡检：3 台在可见范围内外观正常，发现 3 台异常——P02 2号循环水泵联轴器护罩缺失并见油渍、P03 立式稳压罐正面下部局部锈蚀、P05 板式换热器下部接管渗漏；0 台需人工复核。异常提示仅针对合成模型可见外观，不能确定故障根因或承载/运行能力。",
+  "caveat": "本场景是独立生成的小型三维数字孪生，不是实景扫描，也不是汽机房数据的裁切或改写。全部观察只描述合成模型中的可见外观，不能作为真实设备状态、性能或现场安全依据。",
+  "methodology": [
+    "独立构建 12×8×4.2 m 的小型循环水泵房与 6 台设备模型；未读取或引用原汽机房的 3DGS、点云、地图或路线。",
+    "巡检 6 个设备停靠点、7 段闭合路线。路线由手工通道节点圆角平滑，闭合 25.23 m；逐点核对与墙体和设备外廓的最小净距为 1.00 m（阈值 0.32 m，车体半径按 0.22 m 估算）。",
+    "设备范围为 1/2 号循环水泵、立式稳压罐、双联滤水器、板式换热器和变频控制柜组。只检查设备本体、附件和可见接口，不设楼梯、消防器材或通道工单。",
+    "采用自建 Three.js PBR 几何和固定检查规则，自主状态机驱动 Go2 数字孪生；为演示异常识别，在合成场景中设置了 3 处可见异常：P02 护罩缺失并见油渍、P03 罐体下部局部锈蚀及流挂、P05 下部接管滴液并形成地面积液；其余 3 台外观正常。异常是场景设计，不是对真实设备的故障声明。"
+  ],
+  "limitations": [
+    "这是合成三维演示场景，不是现场扫描或实拍：设备造型、标识和材质用于展示巡检交互，不代表真实厂家、型号、安装尺寸或工艺参数；三处异常是本次演示设置的可见外观缺陷，不对应真实在用设备。",
+    "全部“正常/异常”均为合成模型可见外观及固定规则输出，未测量压力、温度、振动、流量、液位、绝缘、阀门内漏或内部缺陷；异常根因、严重程度、剩余寿命和处置等级需由真实检验确认。",
+    "静态外观无法判断泵组转向、轴承温升、机封泄漏、滤芯堵塞、板间内漏或变频器报警；设备背面、底座内侧、柜内与遮挡部位不可见。",
+    "Go2、速度、估算电量和巡检计时均为软件演示量；未连接实体机器人、DCS 或传感器，不构成现场作业方案或安全验收。"
+  ],
+  "findings": [
+    {
+      "id": "P01",
+      "code": "P-101A",
+      "name": "1号循环水泵",
+      "zone": "西侧泵组",
+      "outcome": "normal",
+      "outcomeLabel": "可见外观正常",
+      "finding": "蓝色泵壳与电机位于混凝土基座和黄色定置线内，红色联轴器护罩、出口立管法兰、压力表及地脚可见；可见范围未见明显松脱、异常变形或表观渗漏。",
+      "limits": "静态外观无法判断泵组转向、振动、轴承温度、密封或流量；电机后侧、泵底座内侧及管线遮挡处不可见。",
+      "action": "运行状态、振动/温度、密封与备用泵切换由现场确认；检查机封、联轴器护罩及地脚螺栓。",
+      "checks": [
+        "泵壳、电机与红色联轴器护罩",
+        "蓝色出口立管、法兰与压力表",
+        "混凝土基座、地脚与可见泄漏/变形"
+      ],
+      "scannedAtSimSec": 13.83,
+      "evidence": "./outputs/stills/P01.jpg"
+    },
+    {
+      "id": "P02",
+      "code": "P-101B",
+      "name": "2号循环水泵",
+      "zone": "西侧泵组",
+      "outcome": "abnormal",
+      "outcomeLabel": "发现异常·护罩缺失",
+      "finding": "2号泵联轴器上方未安装红色防护罩，拆下的红色护罩被放置在泵前地面，电机与泵端之间的联轴器区域外露；联轴器下方钢制底座及泵前地面可见深色油渍/油膜，存在油液渗漏迹象；蓝色泵壳、电机、出口立管和压力表外观未见明显变形。",
+      "limits": "无法仅凭油渍确认来自润滑油、机封还是历史残留，也不能判断联轴器对中、磨损程度或是否可继续运行；本项为可见异常提示，不是运行许可或故障根因结论。",
+      "action": "按规程立即停机并隔离、设置警示，由检修人员补装联轴器防护罩，检查机封/油封、油位与对中并清理油渍；防护和消漏完成前不得启动。",
+      "checks": [
+        "联轴器护罩是否安装到位",
+        "电机/泵端联轴器与周边油渍",
+        "泵壳、出口立管、压力表与地脚"
+      ],
+      "scannedAtSimSec": 20.59,
+      "evidence": "./outputs/stills/P02.jpg"
+    },
+    {
+      "id": "P03",
+      "code": "V-301",
+      "name": "立式稳压罐",
+      "zone": "中部稳压单元",
+      "outcome": "abnormal",
+      "outcomeLabel": "发现异常·局部锈蚀",
+      "finding": "蓝色立式罐体、上下封头与支腿在设备底座上就位，正面压力表、红色手轮阀及进出口接管可见；罐体正面下部可见一处红褐色锈蚀区，涂层起皮并伴有沿罐壁下淌的锈迹，局部防腐层已破损；可见范围未见明显鼓包或连续滴液。",
+      "limits": "锈蚀深度、剩余壁厚、隐蔽范围和是否伴随渗漏无法由外观确定；压力表读数、预充压力与内部腐蚀未测，不据此给出承压能力或报废结论。",
+      "action": "设置关注标记，由检修人员清理锈蚀、测厚并检查焊缝与防腐层，确认无渗漏后按规程修补；加强该罐下部防腐与巡检。",
+      "checks": [
+        "蓝色罐体、上下封头与支腿",
+        "正面下部涂层/锈蚀与流挂痕迹",
+        "压力表、红色手轮阀、接管与可见渗漏"
+      ],
+      "scannedAtSimSec": 26.87,
+      "evidence": "./outputs/stills/P03.jpg"
+    },
+    {
+      "id": "P04",
+      "code": "F-201",
+      "name": "双联滤水器",
+      "zone": "东侧过滤单元",
+      "outcome": "normal",
+      "outcomeLabel": "可见外观正常",
+      "finding": "两只不锈钢立式滤筒并列在钢制底架上，筒体法兰、顶盖、蓝色管汇与红色手轮阀件可见；可见范围未见明显渗漏、筒体变形或工具遗留。",
+      "limits": "外观无法判断滤芯堵塞、前后压差、切换阀内漏或内部腐蚀；铭牌、仪表读数与筒后管路不可辨。",
+      "action": "核对滤水器前后压差、切换位置与排污状态；按周期检查滤芯并复核法兰密封。",
+      "checks": [
+        "两只不锈钢滤筒、顶盖与法兰",
+        "蓝色管汇、红色手轮阀与接管",
+        "钢制底架、可见渗漏或变形"
+      ],
+      "scannedAtSimSec": 35.46,
+      "evidence": "./outputs/stills/P04.jpg"
+    },
+    {
+      "id": "P05",
+      "code": "E-401",
+      "name": "板式换热器",
+      "zone": "东侧换热单元",
+      "outcome": "abnormal",
+      "outcomeLabel": "发现异常·下部渗漏",
+      "finding": "板式换热器板片组、前压紧板与拉杆框架整齐就位，上部接管、压力表及红色阀件外观正常；下部接管法兰下方可见连续滴液痕迹，正下方地面出现蓝绿色积液，提示下部接管/法兰存在可见渗漏；未见板片组明显错位或框架变形。",
+      "limits": "无法确认渗漏来自法兰垫片、接管焊缝还是板间内漏，也不能确定积液性质、泄漏速率或温度/压力；静置外观不能判断是否可继续运行，不得凭本图确定根因。",
+      "action": "及时设置警示并汇报，由检修人员按规程隔离、泄压后检查下部接管法兰、垫片与板间密封；清理积液、查明并消除漏点，确认合格后再评估投用。",
+      "checks": [
+        "板片组、前压紧板与拉杆框架",
+        "下部接管法兰及下方滴液/积液",
+        "上部接管、压力表与红色阀件"
+      ],
+      "scannedAtSimSec": 42.46,
+      "evidence": "./outputs/stills/P05.jpg"
+    },
+    {
+      "id": "P06",
+      "code": "VFD-01/02",
+      "name": "变频控制柜组",
+      "zone": "东南入口侧",
+      "outcome": "normal",
+      "outcomeLabel": "外观正常·指示可见",
+      "finding": "两台灰白变频柜并列落地，柜门、铰链、把手与深色操作面板完整，绿色指示灯亮可见，底部进线护口与柜脚无明显碰撞变形、敞开或电缆松脱。",
+      "limits": "指示灯亮与面板静态显示不能证明变频器实际运行、无报警或绝缘良好；内部故障、温升、接地与接线端子状态不可见，不打开柜门。",
+      "action": "由电气人员核对运行状态、历史报警、通风与接地；保持柜前操作净空，按规程复紧进线护口并检查滤网。",
+      "checks": [
+        "两台柜体、柜门、铰链与把手",
+        "深色操作面板、指示灯与按钮",
+        "底部进线、柜脚与可见碰撞/敞开"
+      ],
+      "scannedAtSimSec": 50.76,
+      "evidence": "./outputs/stills/P06.jpg"
+    }
+  ],
+  "timeline": [
+    {
+      "seq": 1,
+      "simSec": 0,
+      "missionClock": "00:00",
+      "kind": "ok",
+      "message": "独立泵房任务 PM-20261230-MINI06 已就绪 · 等待启动"
+    },
+    {
+      "seq": 2,
+      "simSec": 0,
+      "missionClock": "00:00",
+      "kind": "info",
+      "message": "自建 12×8 m 场景校验通过 · 6 台设备 / 25.2 m 闭环"
+    },
+    {
+      "seq": 3,
+      "simSec": 0,
+      "missionClock": "00:00",
+      "kind": "ok",
+      "message": "巡检任务已下发 · Go2 进入自主设备巡检模式"
+    },
+    {
+      "seq": 4,
+      "simSec": 0,
+      "missionClock": "00:00",
+      "kind": "info",
+      "message": "独立小型泵房：6 台设备 / 7 段闭合路线 / 25.2 m"
+    },
+    {
+      "seq": 5,
+      "simSec": 9.42,
+      "missionClock": "00:09",
+      "kind": "info",
+      "message": "到达停靠点 · P01 1号循环水泵，开始实景取证"
+    },
+    {
+      "seq": 6,
+      "simSec": 13.83,
+      "missionClock": "00:13",
+      "kind": "ok",
+      "message": "P01 取证完成 · 可见外观正常"
+    },
+    {
+      "seq": 7,
+      "simSec": 13.83,
+      "missionClock": "00:13",
+      "kind": "info",
+      "message": "下一台设备 · P02 2号循环水泵（P-101B）"
+    },
+    {
+      "seq": 8,
+      "simSec": 16.19,
+      "missionClock": "00:16",
+      "kind": "info",
+      "message": "到达停靠点 · P02 2号循环水泵，开始实景取证"
+    },
+    {
+      "seq": 9,
+      "simSec": 20.59,
+      "missionClock": "00:20",
+      "kind": "alert",
+      "message": "P02 取证完成 · 发现异常·护罩缺失"
+    },
+    {
+      "seq": 10,
+      "simSec": 20.59,
+      "missionClock": "00:20",
+      "kind": "info",
+      "message": "下一台设备 · P03 立式稳压罐（V-301）"
+    },
+    {
+      "seq": 11,
+      "simSec": 22.17,
+      "missionClock": "00:22",
+      "kind": "info",
+      "message": "到达停靠点 · P03 立式稳压罐，开始实景取证"
+    },
+    {
+      "seq": 12,
+      "simSec": 26.87,
+      "missionClock": "00:26",
+      "kind": "alert",
+      "message": "P03 取证完成 · 发现异常·局部锈蚀"
+    },
+    {
+      "seq": 13,
+      "simSec": 26.87,
+      "missionClock": "00:26",
+      "kind": "info",
+      "message": "下一台设备 · P04 双联滤水器（F-201）"
+    },
+    {
+      "seq": 14,
+      "simSec": 30.65,
+      "missionClock": "00:30",
+      "kind": "info",
+      "message": "到达停靠点 · P04 双联滤水器，开始实景取证"
+    },
+    {
+      "seq": 15,
+      "simSec": 35.46,
+      "missionClock": "00:35",
+      "kind": "ok",
+      "message": "P04 取证完成 · 可见外观正常"
+    },
+    {
+      "seq": 16,
+      "simSec": 35.46,
+      "missionClock": "00:35",
+      "kind": "info",
+      "message": "下一台设备 · P05 板式换热器（E-401）"
+    },
+    {
+      "seq": 17,
+      "simSec": 37.46,
+      "missionClock": "00:37",
+      "kind": "info",
+      "message": "到达停靠点 · P05 板式换热器，开始实景取证"
+    },
+    {
+      "seq": 18,
+      "simSec": 42.46,
+      "missionClock": "00:42",
+      "kind": "alert",
+      "message": "P05 取证完成 · 发现异常·下部渗漏"
+    },
+    {
+      "seq": 19,
+      "simSec": 42.46,
+      "missionClock": "00:42",
+      "kind": "info",
+      "message": "下一台设备 · P06 变频控制柜组（VFD-01/02）"
+    },
+    {
+      "seq": 20,
+      "simSec": 46.26,
+      "missionClock": "00:46",
+      "kind": "info",
+      "message": "到达停靠点 · P06 变频控制柜组，开始实景取证"
+    },
+    {
+      "seq": 21,
+      "simSec": 50.76,
+      "missionClock": "00:50",
+      "kind": "ok",
+      "message": "P06 取证完成 · 外观正常·指示可见"
+    },
+    {
+      "seq": 22,
+      "simSec": 50.76,
+      "missionClock": "00:50",
+      "kind": "ok",
+      "message": "6 台设备取证完成 · Go2 沿规划通道自动返航"
+    },
+    {
+      "seq": 23,
+      "simSec": 62.88,
+      "missionClock": "01:02",
+      "kind": "ok",
+      "message": "Go2 已安全返回待命点 · 设备巡检任务完成"
+    }
+  ],
+  "artifacts": {
+    "routePlan": "./outputs/route_plan.png",
+    "reportMarkdown": "./outputs/inspection_report.md",
+    "reportJson": "./outputs/inspection_report.json",
+    "reportPdf": "./outputs/inspection_report.pdf",
+    "video": "./outputs/demo_patrol.mp4"
+  }
+}
